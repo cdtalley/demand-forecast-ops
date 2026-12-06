@@ -21,7 +21,7 @@ Everything below was generated and measured in this repository on **synthetic da
 
 In all three, the costly mistakes are the same: a stockout that loses a sale (and often a customer), and inventory that sits past the window in which it would have sold.
 
-## Where this came from
+## Production context
 
 This project grew out of Drake Talley's data science work at SentriLock (2022–2025) on access-event time series: daily and weekly patterns in when lockboxes were opened, a large panel of related series, and the same requirement that a forecast use only what was known at the origin. The methods here are the retail version of that problem — a hierarchy of store and product series, an honest rolling-origin backtest, and a decision at the end of the forecast.
 
