@@ -1,0 +1,2129 @@
+{
+  "synthetic": true,
+  "config": {
+    "generator": {
+      "n_stores": 6,
+      "n_skus": 24,
+      "n_days": 1095,
+      "start": "2023-01-01",
+      "seed": 42,
+      "drift": {
+        "store_index": 2,
+        "category": "Beverages",
+        "start_day": 970,
+        "multiplier": 1.35
+      }
+    },
+    "backtest": {
+      "horizon": 14,
+      "step": 7,
+      "n_eval": 26,
+      "n_calib": 8,
+      "lgbm_refit_every": 4,
+      "ets_window": 364,
+      "n_jobs": 2,
+      "lgbm": {
+        "n_estimators": 150,
+        "learning_rate": 0.06,
+        "num_leaves": 31,
+        "min_child_samples": 100,
+        "subsample": 0.7,
+        "colsample_bytree": 0.8,
+        "tweedie_variance_power": 1.2,
+        "origin_stride": 7,
+        "min_origin": 90,
+        "n_jobs": 1,
+        "seed": 0
+      },
+      "use_ets": true
+    },
+    "inventory": {
+      "lead": 3,
+      "review": 7,
+      "holding_rate": 0.25,
+      "tau": 0.95,
+      "naive_days": 3.0,
+      "z": 1.645,
+      "lookback": 12,
+      "overstock_days": 7
+    },
+    "drift": {
+      "k": 0.5,
+      "h": 8.0,
+      "days_per_origin": 7
+    }
+  },
+  "n_series": {
+    "all": 179,
+    "bottom": 144
+  },
+  "origins": {
+    "n_eval": 26,
+    "n_calibration": 8,
+    "first_eval_day": 905,
+    "horizon": 14
+  },
+  "selected_forecast": {
+    "model": "lgbm",
+    "reconciliation": "base"
+  },
+  "accuracy": [
+    {
+      "method": "snaive",
+      "recon": "base",
+      "bottom_wape": 0.548758241054855,
+      "bottom_mase": 1.1120149581308854,
+      "bottom_bias": -0.00025203226012929654,
+      "mean_level_wape": 0.25343323945465024,
+      "wape_total": 0.09489614670677847,
+      "wape_store": 0.16951369775331243,
+      "wape_category": 0.1540357165717212,
+      "wape_store_category": 0.2999623951865839,
+      "wape_bottom": 0.548758241054855
+    },
+    {
+      "method": "snaive",
+      "recon": "bottom_up",
+      "bottom_wape": 0.548758241054855,
+      "bottom_mase": 1.1120149581308854,
+      "bottom_bias": -0.00025203226012929654,
+      "mean_level_wape": 0.25343323945465024,
+      "wape_total": 0.09489614670677847,
+      "wape_store": 0.16951369775331243,
+      "wape_category": 0.1540357165717212,
+      "wape_store_category": 0.2999623951865839,
+      "wape_bottom": 0.548758241054855
+    },
+    {
+      "method": "snaive",
+      "recon": "ols",
+      "bottom_wape": 0.548758241054856,
+      "bottom_mase": 1.1120149581309002,
+      "bottom_bias": -0.00025203226012810164,
+      "mean_level_wape": 0.25343323945465046,
+      "wape_total": 0.09489614670677854,
+      "wape_store": 0.16951369775331251,
+      "wape_category": 0.1540357165717213,
+      "wape_store_category": 0.29996239518658413,
+      "wape_bottom": 0.548758241054856
+    },
+    {
+      "method": "snaive",
+      "recon": "mint_shrink",
+      "bottom_wape": 0.5487582410548553,
+      "bottom_mase": 1.1120149581308871,
+      "bottom_bias": -0.0002520322601294687,
+      "mean_level_wape": 0.2534332394546503,
+      "wape_total": 0.09489614670677853,
+      "wape_store": 0.16951369775331243,
+      "wape_category": 0.1540357165717213,
+      "wape_store_category": 0.2999623951865839,
+      "wape_bottom": 0.5487582410548553
+    },
+    {
+      "method": "ets",
+      "recon": "base",
+      "bottom_wape": 0.4127674288265676,
+      "bottom_mase": 0.8743595127599776,
+      "bottom_bias": -0.0006785104284132092,
+      "mean_level_wape": 0.18953029030876178,
+      "wape_total": 0.07052304335775413,
+      "wape_store": 0.12156175361701302,
+      "wape_category": 0.11756269090247806,
+      "wape_store_category": 0.22523653483999614,
+      "wape_bottom": 0.4127674288265676
+    },
+    {
+      "method": "ets",
+      "recon": "bottom_up",
+      "bottom_wape": 0.4127674288265676,
+      "bottom_mase": 0.8743595127599776,
+      "bottom_bias": -0.0006785104284132092,
+      "mean_level_wape": 0.19117755652226062,
+      "wape_total": 0.07168116062391494,
+      "wape_store": 0.12432815148806431,
+      "wape_category": 0.12094341565650743,
+      "wape_store_category": 0.2261676260162488,
+      "wape_bottom": 0.4127674288265676
+    },
+    {
+      "method": "ets",
+      "recon": "ols",
+      "bottom_wape": 0.41497854322843863,
+      "bottom_mase": 0.9071265528030428,
+      "bottom_bias": 0.004775232155215353,
+      "mean_level_wape": 0.1896581404853102,
+      "wape_total": 0.0701638597574797,
+      "wape_store": 0.1220537962777383,
+      "wape_category": 0.1167724546600255,
+      "wape_store_category": 0.22432204850286894,
+      "wape_bottom": 0.41497854322843863
+    },
+    {
+      "method": "ets",
+      "recon": "mint_shrink",
+      "bottom_wape": 0.4111962389681203,
+      "bottom_mase": 0.8721667726806519,
+      "bottom_bias": -0.0012214133013569658,
+      "mean_level_wape": 0.18890203153591253,
+      "wape_total": 0.07029650356643849,
+      "wape_store": 0.12248839495142314,
+      "wape_category": 0.11698514938520939,
+      "wape_store_category": 0.2235438708083714,
+      "wape_bottom": 0.4111962389681203
+    },
+    {
+      "method": "lgbm",
+      "recon": "base",
+      "bottom_wape": 0.34846838066024705,
+      "bottom_mase": 0.7875571536159519,
+      "bottom_bias": -0.01838383472857052,
+      "mean_level_wape": 0.15858699809657367,
+      "wape_total": 0.056829875571203184,
+      "wape_store": 0.10251169890117964,
+      "wape_category": 0.09433135147152595,
+      "wape_store_category": 0.19079368387871268,
+      "wape_bottom": 0.34846838066024705
+    },
+    {
+      "method": "lgbm",
+      "recon": "bottom_up",
+      "bottom_wape": 0.34846838066024705,
+      "bottom_mase": 0.7875571536159519,
+      "bottom_bias": -0.01838383472857052,
+      "mean_level_wape": 0.1557691675280196,
+      "wape_total": 0.055894938484135744,
+      "wape_store": 0.09773319311016883,
+      "wape_category": 0.09334828214756262,
+      "wape_store_category": 0.1834010432379837,
+      "wape_bottom": 0.34846838066024705
+    },
+    {
+      "method": "lgbm",
+      "recon": "ols",
+      "bottom_wape": 0.35541278941342225,
+      "bottom_mase": 0.8451194014359903,
+      "bottom_bias": -0.013011131555349867,
+      "mean_level_wape": 0.15923280599931014,
+      "wape_total": 0.05603235160783628,
+      "wape_store": 0.10124922035083958,
+      "wape_category": 0.09403619942224678,
+      "wape_store_category": 0.18943346920220577,
+      "wape_bottom": 0.35541278941342225
+    },
+    {
+      "method": "lgbm",
+      "recon": "mint_shrink",
+      "bottom_wape": 0.34925737200993445,
+      "bottom_mase": 0.7883788170436452,
+      "bottom_bias": -0.017255624342061147,
+      "mean_level_wape": 0.15610055574415116,
+      "wape_total": 0.05509357129284244,
+      "wape_store": 0.09880061353631016,
+      "wape_category": 0.09247635784378799,
+      "wape_store_category": 0.18487486403788078,
+      "wape_bottom": 0.34925737200993445
+    }
+  ],
+  "accuracy_by_level": {
+    "snaive/base": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.09489614670677847,
+        "mase": 1.2566905466313434,
+        "bias": -0.00025203226012929654
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.16951369775331243,
+        "mase": 1.1173717425375786,
+        "bias": -0.00025203226012929654
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.1540357165717212,
+        "mase": 1.1918734715421768,
+        "bias": -0.00025203226012929654
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.2999623951865839,
+        "mase": 1.1237834074384743,
+        "bias": -0.00025203226012929654
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.548758241054855,
+        "mase": 1.1120149581308854,
+        "bias": -0.00025203226012929654
+      }
+    ],
+    "snaive/bottom_up": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.09489614670677847,
+        "mase": 1.2566905466313434,
+        "bias": -0.00025203226012929654
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.16951369775331243,
+        "mase": 1.1173717425375786,
+        "bias": -0.00025203226012929654
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.1540357165717212,
+        "mase": 1.1918734715421768,
+        "bias": -0.00025203226012929654
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.2999623951865839,
+        "mase": 1.1237834074384743,
+        "bias": -0.00025203226012929654
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.548758241054855,
+        "mase": 1.1120149581308854,
+        "bias": -0.00025203226012929654
+      }
+    ],
+    "snaive/ols": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.09489614670677854,
+        "mase": 1.2566905466313443,
+        "bias": -0.00025203226012833284
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.16951369775331251,
+        "mase": 1.117371742537579,
+        "bias": -0.00025203226012810516
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.1540357165717213,
+        "mase": 1.1918734715421782,
+        "bias": -0.00025203226012809497
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.29996239518658413,
+        "mase": 1.1237834074384752,
+        "bias": -0.0002520322601281018
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.548758241054856,
+        "mase": 1.1120149581309002,
+        "bias": -0.00025203226012810164
+      }
+    ],
+    "snaive/mint_shrink": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.09489614670677853,
+        "mase": 1.256690546631344,
+        "bias": -0.0002520322601295285
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.16951369775331243,
+        "mase": 1.1173717425375786,
+        "bias": -0.00025203226012948177
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.1540357165717213,
+        "mase": 1.1918734715421777,
+        "bias": -0.00025203226012947576
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.2999623951865839,
+        "mase": 1.1237834074384743,
+        "bias": -0.0002520322601294705
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.5487582410548553,
+        "mase": 1.1120149581308871,
+        "bias": -0.0002520322601294687
+      }
+    ],
+    "ets/base": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.07052304335775413,
+        "mase": 0.9339224508367884,
+        "bias": 0.005644715895123767
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.12156175361701302,
+        "mase": 0.7993478039540126,
+        "bias": 0.0004205480235731743
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.11756269090247806,
+        "mase": 0.9101742839025668,
+        "bias": -0.0053578622683539395
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.22523653483999614,
+        "mase": 0.8460151247040688,
+        "bias": -0.0027589447719074305
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.4127674288265676,
+        "mase": 0.8743595127599776,
+        "bias": -0.0006785104284132092
+      }
+    ],
+    "ets/bottom_up": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.07168116062391494,
+        "mase": 0.949259164399794,
+        "bias": -0.0006785104284131688
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.12432815148806431,
+        "mase": 0.8173185211300833,
+        "bias": -0.0006785104284132124
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.12094341565650743,
+        "mase": 0.938071144604363,
+        "bias": -0.0006785104284132256
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.2261676260162488,
+        "mase": 0.8501379721481208,
+        "bias": -0.0006785104284132111
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.4127674288265676,
+        "mase": 0.8743595127599776,
+        "bias": -0.0006785104284132092
+      }
+    ],
+    "ets/ols": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.0701638597574797,
+        "mase": 0.9291658548038153,
+        "bias": 0.004775232155215334
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.1220537962777383,
+        "mase": 0.8024928526278313,
+        "bias": 0.004775232155215351
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.1167724546600255,
+        "mase": 0.9089996128659644,
+        "bias": 0.004775232155215351
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.22432204850286894,
+        "mase": 0.8448322118181189,
+        "bias": 0.0047752321552153535
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.41497854322843863,
+        "mase": 0.9071265528030428,
+        "bias": 0.004775232155215353
+      }
+    ],
+    "ets/mint_shrink": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.07029650356643849,
+        "mase": 0.9309224300344486,
+        "bias": -0.0012214133013569693
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.12248839495142314,
+        "mase": 0.8049929224284392,
+        "bias": -0.0012214133013569667
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.11698514938520939,
+        "mase": 0.90725000492525,
+        "bias": -0.0012214133013569632
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.2235438708083714,
+        "mase": 0.8401225760149349,
+        "bias": -0.0012214133013569678
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.4111962389681203,
+        "mase": 0.8721667726806519,
+        "bias": -0.0012214133013569658
+      }
+    ],
+    "lgbm/base": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.056829875571203184,
+        "mase": 0.75258658939273,
+        "bias": -0.01517856301553092
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.10251169890117964,
+        "mase": 0.6728997547224019,
+        "bias": -0.015313589426147104
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.09433135147152595,
+        "mase": 0.7110841892731554,
+        "bias": -0.01906986034350994
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.19079368387871268,
+        "mase": 0.7178991099569743,
+        "bias": -0.016930099653037555
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.34846838066024705,
+        "mase": 0.7875571536159519,
+        "bias": -0.01838383472857052
+      }
+    ],
+    "lgbm/bottom_up": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.055894938484135744,
+        "mase": 0.7402054059644596,
+        "bias": -0.01838383472857052
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.09773319311016883,
+        "mase": 0.6414796508956137,
+        "bias": -0.01838383472857052
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.09334828214756262,
+        "mase": 0.7063727532954639,
+        "bias": -0.018383834728570525
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.1834010432379837,
+        "mase": 0.691343232885356,
+        "bias": -0.01838383472857052
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.34846838066024705,
+        "mase": 0.7875571536159519,
+        "bias": -0.01838383472857052
+      }
+    ],
+    "lgbm/ols": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.05603235160783628,
+        "mase": 0.7420251402690687,
+        "bias": -0.013011131555349878
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.10124922035083958,
+        "mase": 0.664014476323551,
+        "bias": -0.013011131555349862
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.09403619942224678,
+        "mase": 0.7136674287598637,
+        "bias": -0.01301113155534986
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.18943346920220577,
+        "mase": 0.7143755239014181,
+        "bias": -0.013011131555349867
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.35541278941342225,
+        "mase": 0.8451194014359903,
+        "bias": -0.013011131555349867
+      }
+    ],
+    "lgbm/mint_shrink": [
+      {
+        "level": "total",
+        "n_series": 1,
+        "wape": 0.05509357129284244,
+        "mase": 0.7295930617478859,
+        "bias": -0.017255624342061168
+      },
+      {
+        "level": "store",
+        "n_series": 6,
+        "wape": 0.09880061353631016,
+        "mase": 0.6480601488335026,
+        "bias": -0.017255624342061144
+      },
+      {
+        "level": "category",
+        "n_series": 4,
+        "wape": 0.09247635784378799,
+        "mase": 0.6995883010295761,
+        "bias": -0.01725562434206113
+      },
+      {
+        "level": "store_category",
+        "n_series": 24,
+        "wape": 0.18487486403788078,
+        "mase": 0.6970416774564154,
+        "bias": -0.017255624342061144
+      },
+      {
+        "level": "bottom",
+        "n_series": 144,
+        "wape": 0.34925737200993445,
+        "mase": 0.7883788170436452,
+        "bias": -0.017255624342061147
+      }
+    ]
+  },
+  "intervals": {
+    "80": {
+      "overall_coverage": 0.8121278163177604,
+      "by_level": {
+        "total": {
+          "coverage": 0.8571428571428571,
+          "width_vs_demand": 0.20648448819018755
+        },
+        "store": {
+          "coverage": 0.8191391941391941,
+          "width_vs_demand": 0.35090064198586113
+        },
+        "category": {
+          "coverage": 0.8159340659340659,
+          "width_vs_demand": 0.31700729951174617
+        },
+        "store_category": {
+          "coverage": 0.8182234432234432,
+          "width_vs_demand": 0.655396064455709
+        },
+        "bottom": {
+          "coverage": 0.8104014041514042,
+          "width_vs_demand": 1.1350705583716494
+        }
+      }
+    },
+    "90": {
+      "overall_coverage": 0.9093867026827921,
+      "by_level": {
+        "total": {
+          "coverage": 0.9120879120879121,
+          "width_vs_demand": 0.27204336255352257
+        },
+        "store": {
+          "coverage": 0.9097985347985348,
+          "width_vs_demand": 0.45615173727560737
+        },
+        "category": {
+          "coverage": 0.9189560439560439,
+          "width_vs_demand": 0.434044125084695
+        },
+        "store_category": {
+          "coverage": 0.9147206959706959,
+          "width_vs_demand": 0.8871952162397191
+        },
+        "bottom": {
+          "coverage": 0.9081959706959707,
+          "width_vs_demand": 1.4872531687221313
+        }
+      }
+    }
+  },
+  "inventory": {
+    "policies": [
+      {
+        "policy": "naive_cover (+3 days)",
+        "fill_rate": 0.9683197579773004,
+        "stockout_day_rate": 0.039606227106227104,
+        "cycle_service_level": 0.8402777777777778,
+        "lost_units": 7951.107142857143,
+        "avg_on_hand_units": 8605.014324960755,
+        "overstock_share": 0.17224468419336658,
+        "avg_overstock_units": 1482.1679748822605,
+        "holding_cost": 3109.5548649706457,
+        "lost_margin": 10661.717142857144,
+        "total_cost": 13771.272007827789
+      },
+      {
+        "policy": "moving_average_z (z=1.645)",
+        "fill_rate": 0.9594217508848119,
+        "stockout_day_rate": 0.03327228327228327,
+        "cycle_service_level": 0.8680555555555556,
+        "lost_units": 10184.328962929923,
+        "avg_on_hand_units": 8176.435362483431,
+        "overstock_share": 0.17288524461409785,
+        "avg_overstock_units": 1413.5850277143084,
+        "holding_cost": 2979.002267721449,
+        "lost_margin": 13033.960660248917,
+        "total_cost": 16012.962927970366
+      },
+      {
+        "policy": "forecast_conformal (tau=0.95)",
+        "fill_rate": 0.99465468415837,
+        "stockout_day_rate": 0.007745726495726496,
+        "cycle_service_level": 0.9602029914529915,
+        "lost_units": 1341.567369932288,
+        "avg_on_hand_units": 8634.501898858529,
+        "overstock_share": 0.14780975769492638,
+        "avg_overstock_units": 1276.2636334866606,
+        "holding_cost": 3148.0897243517356,
+        "lost_margin": 1721.8595582917465,
+        "total_cost": 4869.949282643482
+      },
+      {
+        "policy": "snaive_conformal (tau=0.95)",
+        "fill_rate": 0.9908592255480887,
+        "stockout_day_rate": 0.007707570207570208,
+        "cycle_service_level": 0.968215811965812,
+        "lost_units": 2294.1515719406943,
+        "avg_on_hand_units": 12826.331683337567,
+        "overstock_share": 0.3443847062090674,
+        "avg_overstock_units": 4417.19246850626,
+        "holding_cost": 4686.724839229205,
+        "lost_margin": 3123.328845954502,
+        "total_cost": 7810.053685183707
+      },
+      {
+        "policy": "ets_conformal (tau=0.95)",
+        "fill_rate": 0.989934755310454,
+        "stockout_day_rate": 0.009271978021978022,
+        "cycle_service_level": 0.9599358974358975,
+        "lost_units": 2526.1751121822413,
+        "avg_on_hand_units": 11739.23657396567,
+        "overstock_share": 0.2912394032635056,
+        "avg_overstock_units": 3418.928254570883,
+        "holding_cost": 4264.972814349748,
+        "lost_margin": 3351.843470821289,
+        "total_cost": 7616.816285171037
+      }
+    ],
+    "matched": {
+      "forecast_fill_rate": 0.99465468415837,
+      "forecast_avg_on_hand_units": 8634.501898858529,
+      "naive_cover_inventory_at_same_fill": 14216.017185871613,
+      "naive_cover_inventory_reduction_at_same_fill": 0.39262159112752015,
+      "naive_cover_fill_rate_at_same_inventory": 0.9685947633544079,
+      "naive_cover_lost_units_at_same_inventory": 7882.086293310717,
+      "naive_cover_lost_unit_reduction_at_same_inventory": 0.8297953968011191,
+      "moving_average_z_inventory_at_same_fill": null,
+      "moving_average_z_inventory_reduction_at_same_fill": null,
+      "moving_average_z_fill_rate_at_same_inventory": 0.9642065261794172,
+      "moving_average_z_lost_units_at_same_inventory": 8983.446059489883,
+      "moving_average_z_lost_unit_reduction_at_same_inventory": 0.850662278033596
+    },
+    "frontier": [
+      {
+        "policy": "naive_cover",
+        "param": 0.0,
+        "fill_rate": 0.9020772856118301,
+        "stockout_day_rate": 0.09993131868131869,
+        "cycle_service_level": 0.6233974358974359,
+        "lost_units": 24576.642857142855,
+        "avg_on_hand_units": 5276.867739403455,
+        "overstock_share": 0.06841417611700723,
+        "avg_overstock_units": 361.0125588697017,
+        "holding_cost": 1910.0014099804305,
+        "lost_margin": 31846.162142857138,
+        "total_cost": 33756.16355283757
+      },
+      {
+        "policy": "naive_cover",
+        "param": 0.5,
+        "fill_rate": 0.9178794127022073,
+        "stockout_day_rate": 0.08550824175824176,
+        "cycle_service_level": 0.6746794871794872,
+        "lost_units": 20610.625,
+        "avg_on_hand_units": 5779.672488226059,
+        "overstock_share": 0.0816921964807165,
+        "avg_overstock_units": 472.1541405023548,
+        "holding_cost": 2090.7639323630137,
+        "lost_margin": 26843.99125,
+        "total_cost": 28934.755182363013
+      },
+      {
+        "policy": "naive_cover",
+        "param": 1.0,
+        "fill_rate": 0.9313693179877736,
+        "stockout_day_rate": 0.07448107448107448,
+        "cycle_service_level": 0.7120726495726496,
+        "lost_units": 17224.928571428572,
+        "avg_on_hand_units": 6308.287676609105,
+        "overstock_share": 0.09677350016178786,
+        "avg_overstock_units": 610.4750784929356,
+        "holding_cost": 2281.101422700587,
+        "lost_margin": 22553.58392857143,
+        "total_cost": 24834.685351272015
+      },
+      {
+        "policy": "naive_cover",
+        "param": 1.5,
+        "fill_rate": 0.9428406361349224,
+        "stockout_day_rate": 0.06387362637362637,
+        "cycle_service_level": 0.7481303418803419,
+        "lost_units": 14345.857142857141,
+        "avg_on_hand_units": 6858.6919152276305,
+        "overstock_share": 0.11368063487489405,
+        "avg_overstock_units": 779.7004513343799,
+        "holding_cost": 2479.4787427837573,
+        "lost_margin": 18885.20892857143,
+        "total_cost": 21364.687671355186
+      },
+      {
+        "policy": "naive_cover",
+        "param": 2.0,
+        "fill_rate": 0.9528124039479526,
+        "stockout_day_rate": 0.05353327228327228,
+        "cycle_service_level": 0.7871260683760684,
+        "lost_units": 11843.142857142857,
+        "avg_on_hand_units": 7424.8104395604405,
+        "overstock_share": 0.13194481335304112,
+        "avg_overstock_units": 979.6652276295133,
+        "holding_cost": 2683.6788546966727,
+        "lost_margin": 15674.918571428572,
+        "total_cost": 18358.597426125245
+      },
+      {
+        "policy": "naive_cover",
+        "param": 2.5,
+        "fill_rate": 0.961303404938356,
+        "stockout_day_rate": 0.04620726495726496,
+        "cycle_service_level": 0.8165064102564102,
+        "lost_units": 9712.07142857143,
+        "avg_on_hand_units": 8006.591051805337,
+        "overstock_share": 0.15138416916518052,
+        "avg_overstock_units": 1212.07113422292,
+        "holding_cost": 2893.6762471868888,
+        "lost_margin": 12934.352857142858,
+        "total_cost": 15828.029104329747
+      },
+      {
+        "policy": "naive_cover",
+        "param": 3.0,
+        "fill_rate": 0.9683197579773004,
+        "stockout_day_rate": 0.039606227106227104,
+        "cycle_service_level": 0.8402777777777778,
+        "lost_units": 7951.107142857143,
+        "avg_on_hand_units": 8605.014324960755,
+        "overstock_share": 0.17224468419336658,
+        "avg_overstock_units": 1482.1679748822605,
+        "holding_cost": 3109.5548649706457,
+        "lost_margin": 10661.717142857144,
+        "total_cost": 13771.272007827789
+      },
+      {
+        "policy": "naive_cover",
+        "param": 3.5,
+        "fill_rate": 0.9740372738863654,
+        "stockout_day_rate": 0.03418803418803419,
+        "cycle_service_level": 0.8603098290598291,
+        "lost_units": 6516.125,
+        "avg_on_hand_units": 9218.077511773941,
+        "overstock_share": 0.19395645241225906,
+        "avg_overstock_units": 1787.9056122448978,
+        "holding_cost": 3330.640485078278,
+        "lost_margin": 8786.099464285715,
+        "total_cost": 12116.739949363993
+      },
+      {
+        "policy": "naive_cover",
+        "param": 4.0,
+        "fill_rate": 0.9787632480675751,
+        "stockout_day_rate": 0.027586996336996336,
+        "cycle_service_level": 0.8843482905982906,
+        "lost_units": 5330.0,
+        "avg_on_hand_units": 9842.12715855573,
+        "overstock_share": 0.21648776963155375,
+        "avg_overstock_units": 2130.700156985871,
+        "holding_cost": 3555.4993767123287,
+        "lost_margin": 7234.945,
+        "total_cost": 10790.444376712328
+      },
+      {
+        "policy": "naive_cover",
+        "param": 4.5,
+        "fill_rate": 0.9827477004428354,
+        "stockout_day_rate": 0.025106837606837608,
+        "cycle_service_level": 0.8928952991452992,
+        "lost_units": 4329.982142857143,
+        "avg_on_hand_units": 10474.547978806906,
+        "overstock_share": 0.23965096937853758,
+        "avg_overstock_units": 2510.235576923077,
+        "holding_cost": 3783.229027519569,
+        "lost_margin": 5920.06,
+        "total_cost": 9703.28902751957
+      },
+      {
+        "policy": "naive_cover",
+        "param": 5.0,
+        "fill_rate": 0.9859204774427103,
+        "stockout_day_rate": 0.021672771672771672,
+        "cycle_service_level": 0.907051282051282,
+        "lost_units": 3533.6785714285716,
+        "avg_on_hand_units": 11116.242150706435,
+        "overstock_share": 0.26315389127701294,
+        "avg_overstock_units": 2925.2823783359495,
+        "holding_cost": 4014.39494055773,
+        "lost_margin": 4849.921785714285,
+        "total_cost": 8864.316726272014
+      },
+      {
+        "policy": "naive_cover",
+        "param": 5.5,
+        "fill_rate": 0.9884792328358548,
+        "stockout_day_rate": 0.018887362637362636,
+        "cycle_service_level": 0.9185363247863247,
+        "lost_units": 2891.4821428571427,
+        "avg_on_hand_units": 11764.919446624801,
+        "overstock_share": 0.28671077896440633,
+        "avg_overstock_units": 3373.12921899529,
+        "holding_cost": 4248.286558096868,
+        "lost_margin": 3986.7683928571428,
+        "total_cost": 8235.05495095401
+      },
+      {
+        "policy": "naive_cover",
+        "param": 6.0,
+        "fill_rate": 0.9905666928497433,
+        "stockout_day_rate": 0.016292735042735044,
+        "cycle_service_level": 0.9276175213675214,
+        "lost_units": 2367.5714285714284,
+        "avg_on_hand_units": 12419.215463108321,
+        "overstock_share": 0.31002736966228933,
+        "avg_overstock_units": 3850.2967032967026,
+        "holding_cost": 4484.154952544031,
+        "lost_margin": 3275.7842857142855,
+        "total_cost": 7759.939238258317
+      },
+      {
+        "policy": "naive_cover",
+        "param": 6.5,
+        "fill_rate": 0.9923188956433637,
+        "stockout_day_rate": 0.013888888888888888,
+        "cycle_service_level": 0.937232905982906,
+        "lost_units": 1927.8035714285716,
+        "avg_on_hand_units": 13077.756868131868,
+        "overstock_share": 0.33298374327843355,
+        "avg_overstock_units": 4354.680435635793,
+        "holding_cost": 4721.584847235812,
+        "lost_margin": 2668.554642857143,
+        "total_cost": 7390.139490092955
+      },
+      {
+        "policy": "naive_cover",
+        "param": 7.0,
+        "fill_rate": 0.9937553362248557,
+        "stockout_day_rate": 0.0115995115995116,
+        "cycle_service_level": 0.9468482905982906,
+        "lost_units": 1567.2857142857142,
+        "avg_on_hand_units": 13739.792189952906,
+        "overstock_share": 0.35533055430432936,
+        "avg_overstock_units": 4882.167974882261,
+        "holding_cost": 4960.269756849316,
+        "lost_margin": 2171.846428571429,
+        "total_cost": 7132.116185420745
+      },
+      {
+        "policy": "naive_cover",
+        "param": 7.5,
+        "fill_rate": 0.9950090644672882,
+        "stockout_day_rate": 0.010302197802197802,
+        "cycle_service_level": 0.9532585470085471,
+        "lost_units": 1252.625,
+        "avg_on_hand_units": 14403.669544740973,
+        "overstock_share": 0.3770545196189158,
+        "avg_overstock_units": 5430.968700941916,
+        "holding_cost": 5199.541123287672,
+        "lost_margin": 1734.81625,
+        "total_cost": 6934.357373287672
+      },
+      {
+        "policy": "naive_cover",
+        "param": 8.0,
+        "fill_rate": 0.9960400942590759,
+        "stockout_day_rate": 0.009233821733821734,
+        "cycle_service_level": 0.9580662393162394,
+        "lost_units": 993.8571428571427,
+        "avg_on_hand_units": 15069.580455259023,
+        "overstock_share": 0.39810277240652214,
+        "avg_overstock_units": 5999.241758241758,
+        "holding_cost": 5439.752599315068,
+        "lost_margin": 1381.5735714285713,
+        "total_cost": 6821.3261707436395
+      },
+      {
+        "policy": "naive_cover",
+        "param": 8.5,
+        "fill_rate": 0.9969040646380475,
+        "stockout_day_rate": 0.008508852258852258,
+        "cycle_service_level": 0.9618055555555556,
+        "lost_units": 777.0178571428571,
+        "avg_on_hand_units": 15737.391189167976,
+        "overstock_share": 0.41833884844057123,
+        "avg_overstock_units": 6583.562107535323,
+        "holding_cost": 5680.731818860078,
+        "lost_margin": 1094.8376785714286,
+        "total_cost": 6775.5694974315065
+      },
+      {
+        "policy": "naive_cover",
+        "param": 9.0,
+        "fill_rate": 0.997596564324989,
+        "stockout_day_rate": 0.00682997557997558,
+        "cycle_service_level": 0.968482905982906,
+        "lost_units": 603.2142857142857,
+        "avg_on_hand_units": 16407.44348508634,
+        "overstock_share": 0.4377861270512105,
+        "avg_overstock_units": 7182.951138147569,
+        "holding_cost": 5922.4960643346385,
+        "lost_margin": 861.6675,
+        "total_cost": 6784.163564334638
+      },
+      {
+        "policy": "naive_cover",
+        "param": 9.5,
+        "fill_rate": 0.9981184471158773,
+        "stockout_day_rate": 0.005914224664224664,
+        "cycle_service_level": 0.9722222222222222,
+        "lost_units": 472.2321428571428,
+        "avg_on_hand_units": 17079.81495290424,
+        "overstock_share": 0.45644562834132113,
+        "avg_overstock_units": 7796.006868131868,
+        "holding_cost": 6165.107753669276,
+        "lost_margin": 680.4423214285714,
+        "total_cost": 6845.550075097847
+      },
+      {
+        "policy": "naive_cover",
+        "param": 10.0,
+        "fill_rate": 0.998482235351707,
+        "stockout_day_rate": 0.005341880341880342,
+        "cycle_service_level": 0.9748931623931624,
+        "lost_units": 380.9285714285714,
+        "avg_on_hand_units": 17754.20094191523,
+        "overstock_share": 0.47428238179373566,
+        "avg_overstock_units": 8420.50470957614,
+        "holding_cost": 6408.538249510763,
+        "lost_margin": 551.1378571428571,
+        "total_cost": 6959.67610665362
+      },
+      {
+        "policy": "naive_cover",
+        "param": 10.5,
+        "fill_rate": 0.9988074604692463,
+        "stockout_day_rate": 0.005036630036630037,
+        "cycle_service_level": 0.9759615384615384,
+        "lost_units": 299.30357142857144,
+        "avg_on_hand_units": 18429.306907378334,
+        "overstock_share": 0.4912447590791695,
+        "avg_overstock_units": 9053.300431711146,
+        "holding_cost": 6652.239897137964,
+        "lost_margin": 436.4853571428572,
+        "total_cost": 7088.725254280822
+      },
+      {
+        "policy": "naive_cover",
+        "param": 11.0,
+        "fill_rate": 0.9990285224776021,
+        "stockout_day_rate": 0.004273504273504274,
+        "cycle_service_level": 0.9794337606837606,
+        "lost_units": 243.82142857142858,
+        "avg_on_hand_units": 19105.791208791212,
+        "overstock_share": 0.5074405694838513,
+        "avg_overstock_units": 9695.053571428572,
+        "holding_cost": 6896.523429794521,
+        "lost_margin": 365.5539285714286,
+        "total_cost": 7262.077358365949
+      },
+      {
+        "policy": "naive_cover",
+        "param": 11.5,
+        "fill_rate": 0.9991669797251915,
+        "stockout_day_rate": 0.004159035409035409,
+        "cycle_service_level": 0.9797008547008547,
+        "lost_units": 209.07142857142856,
+        "avg_on_hand_units": 19783.2622645212,
+        "overstock_share": 0.5228333802565062,
+        "avg_overstock_units": 10343.349882260596,
+        "holding_cost": 7141.235282411937,
+        "lost_margin": 318.61535714285714,
+        "total_cost": 7459.850639554794
+      },
+      {
+        "policy": "naive_cover",
+        "param": 12.0,
+        "fill_rate": 0.9992811037874391,
+        "stockout_day_rate": 0.004044566544566545,
+        "cycle_service_level": 0.9802350427350427,
+        "lost_units": 180.42857142857142,
+        "avg_on_hand_units": 20461.063186813182,
+        "overstock_share": 0.5374503577639875,
+        "avg_overstock_units": 10996.805729984302,
+        "holding_cost": 7386.0751438356165,
+        "lost_margin": 276.9128571428571,
+        "total_cost": 7662.988000978474
+      },
+      {
+        "policy": "naive_cover",
+        "param": 12.5,
+        "fill_rate": 0.9993884686315357,
+        "stockout_day_rate": 0.003395909645909646,
+        "cycle_service_level": 0.9834401709401709,
+        "lost_units": 153.48214285714286,
+        "avg_on_hand_units": 21139.15041208791,
+        "overstock_share": 0.5513475291352798,
+        "avg_overstock_units": 11655.018347723702,
+        "holding_cost": 7631.032110445205,
+        "lost_margin": 237.13017857142862,
+        "total_cost": 7868.162289016634
+      },
+      {
+        "policy": "naive_cover",
+        "param": 13.0,
+        "fill_rate": 0.9994625354325332,
+        "stockout_day_rate": 0.0033195970695970695,
+        "cycle_service_level": 0.9837072649572649,
+        "lost_units": 134.89285714285717,
+        "avg_on_hand_units": 21817.94407378336,
+        "overstock_share": 0.564537431801375,
+        "avg_overstock_units": 12317.046114599689,
+        "holding_cost": 7876.305441046967,
+        "lost_margin": 207.75964285714292,
+        "total_cost": 8084.06508390411
+      },
+      {
+        "policy": "naive_cover",
+        "param": 13.5,
+        "fill_rate": 0.9995260720831484,
+        "stockout_day_rate": 0.0030525030525030525,
+        "cycle_service_level": 0.9847756410256411,
+        "lost_units": 118.94642857142857,
+        "avg_on_hand_units": 22496.951040031403,
+        "overstock_share": 0.5770751683710845,
+        "avg_overstock_units": 12982.431809262165,
+        "holding_cost": 8121.669742661447,
+        "lost_margin": 182.24053571428573,
+        "total_cost": 8303.910278375733
+      },
+      {
+        "policy": "naive_cover",
+        "param": 14.0,
+        "fill_rate": 0.9995785093860637,
+        "stockout_day_rate": 0.0025946275946275945,
+        "cycle_service_level": 0.9869123931623932,
+        "lost_units": 105.7857142857143,
+        "avg_on_hand_units": 23176.21271585557,
+        "overstock_share": 0.588983893956936,
+        "avg_overstock_units": 13650.416012558873,
+        "holding_cost": 8367.117341487281,
+        "lost_margin": 160.73928571428576,
+        "total_cost": 8527.856627201567
+      },
+      {
+        "policy": "naive_cover",
+        "param": 14.5,
+        "fill_rate": 0.9996255393144586,
+        "stockout_day_rate": 0.0023275335775335775,
+        "cycle_service_level": 0.9879807692307693,
+        "lost_units": 93.98214285714286,
+        "avg_on_hand_units": 23855.732142857145,
+        "overstock_share": 0.6002973040511188,
+        "avg_overstock_units": 14320.531691522763,
+        "holding_cost": 8612.673582191781,
+        "lost_margin": 141.6105357142857,
+        "total_cost": 8754.284117906067
+      },
+      {
+        "policy": "naive_cover",
+        "param": 15.0,
+        "fill_rate": 0.999669438657605,
+        "stockout_day_rate": 0.002213064713064713,
+        "cycle_service_level": 0.9885149572649573,
+        "lost_units": 82.96428571428571,
+        "avg_on_hand_units": 24535.55886970173,
+        "overstock_share": 0.6110590396113007,
+        "avg_overstock_units": 14992.675039246466,
+        "holding_cost": 8858.361876712328,
+        "lost_margin": 123.56071428571428,
+        "total_cost": 8981.922590998041
+      },
+      {
+        "policy": "naive_cover",
+        "param": 15.5,
+        "fill_rate": 0.9997164685860002,
+        "stockout_day_rate": 0.0020604395604395605,
+        "cycle_service_level": 0.9890491452991453,
+        "lost_units": 71.16071428571428,
+        "avg_on_hand_units": 25215.540423861847,
+        "overstock_share": 0.6212945120543685,
+        "avg_overstock_units": 15666.276883830458,
+        "holding_cost": 9104.113287548924,
+        "lost_margin": 104.96232142857141,
+        "total_cost": 9209.075608977495
+      },
+      {
+        "policy": "naive_cover",
+        "param": 16.0,
+        "fill_rate": 0.9997486993841286,
+        "stockout_day_rate": 0.001945970695970696,
+        "cycle_service_level": 0.9895833333333334,
+        "lost_units": 63.071428571428584,
+        "avg_on_hand_units": 25895.768838304553,
+        "overstock_share": 0.6310393682292854,
+        "avg_overstock_units": 16341.249607535323,
+        "holding_cost": 9349.983158023482,
+        "lost_margin": 93.02428571428574,
+        "total_cost": 9443.007443737768
+      },
+      {
+        "policy": "naive_cover",
+        "param": 16.5,
+        "fill_rate": 0.9997802898352743,
+        "stockout_day_rate": 0.0019078144078144078,
+        "cycle_service_level": 0.9895833333333334,
+        "lost_units": 55.14285714285715,
+        "avg_on_hand_units": 26576.072998430143,
+        "overstock_share": 0.6403226533398377,
+        "avg_overstock_units": 17017.261577708006,
+        "holding_cost": 9595.888941169276,
+        "lost_margin": 81.44303571428574,
+        "total_cost": 9677.331976883563
+      },
+      {
+        "policy": "naive_cover",
+        "param": 17.0,
+        "fill_rate": 0.9998105995924547,
+        "stockout_day_rate": 0.0018315018315018315,
+        "cycle_service_level": 0.9898504273504274,
+        "lost_units": 47.535714285714285,
+        "avg_on_hand_units": 27256.64246467818,
+        "overstock_share": 0.6491830408744143,
+        "avg_overstock_units": 17694.550039246467,
+        "holding_cost": 9841.904974804307,
+        "lost_margin": 70.36000000000001,
+        "total_cost": 9912.264974804308
+      },
+      {
+        "policy": "naive_cover",
+        "param": 17.5,
+        "fill_rate": 0.9998408381999704,
+        "stockout_day_rate": 0.0017933455433455433,
+        "cycle_service_level": 0.9898504273504274,
+        "lost_units": 39.94642857142857,
+        "avg_on_hand_units": 27937.310047095758,
+        "overstock_share": 0.6576389015516435,
+        "avg_overstock_units": 18372.661891679745,
+        "holding_cost": 10087.954948140901,
+        "lost_margin": 59.30464285714287,
+        "total_cost": 10147.259590998045
+      },
+      {
+        "policy": "naive_cover",
+        "param": 18.0,
+        "fill_rate": 0.999871076807486,
+        "stockout_day_rate": 0.0008012820512820513,
+        "cycle_service_level": 0.9957264957264957,
+        "lost_units": 32.35714285714286,
+        "avg_on_hand_units": 28618.197802197803,
+        "overstock_share": 0.6657153301584571,
+        "avg_overstock_units": 19051.572998430143,
+        "holding_cost": 10334.090815068494,
+        "lost_margin": 48.24928571428572,
+        "total_cost": 10382.34010078278
+      },
+      {
+        "policy": "naive_cover",
+        "param": 18.5,
+        "fill_rate": 0.9998840260464692,
+        "stockout_day_rate": 0.0008012820512820513,
+        "cycle_service_level": 0.9957264957264957,
+        "lost_units": 29.107142857142854,
+        "avg_on_hand_units": 29300.190737833596,
+        "overstock_share": 0.6734450155073438,
+        "avg_overstock_units": 19732.06740580848,
+        "holding_cost": 10580.68810812133,
+        "lost_margin": 43.42660714285715,
+        "total_cost": 10624.114715264188
+      },
+      {
+        "policy": "naive_cover",
+        "param": 19.0,
+        "fill_rate": 0.9998969752854524,
+        "stockout_day_rate": 0.0008012820512820513,
+        "cycle_service_level": 0.9957264957264957,
+        "lost_units": 25.857142857142854,
+        "avg_on_hand_units": 29982.345957613812,
+        "overstock_share": 0.680832300352572,
+        "avg_overstock_units": 20412.949568288852,
+        "holding_cost": 10827.32926369863,
+        "lost_margin": 38.60392857142858,
+        "total_cost": 10865.933192270058
+      },
+      {
+        "policy": "naive_cover",
+        "param": 19.5,
+        "fill_rate": 0.9999099245244357,
+        "stockout_day_rate": 0.0007631257631257631,
+        "cycle_service_level": 0.9957264957264957,
+        "lost_units": 22.60714285714286,
+        "avg_on_hand_units": 30664.740090266874,
+        "overstock_share": 0.6878992902398836,
+        "avg_overstock_units": 21094.252943485088,
+        "holding_cost": 11074.035099315068,
+        "lost_margin": 33.78125,
+        "total_cost": 11107.816349315068
+      },
+      {
+        "policy": "naive_cover",
+        "param": 20.0,
+        "fill_rate": 0.9999228737634187,
+        "stockout_day_rate": 0.0006868131868131869,
+        "cycle_service_level": 0.9959935897435898,
+        "lost_units": 19.357142857142858,
+        "avg_on_hand_units": 31347.290423861854,
+        "overstock_share": 0.6946660103572556,
+        "avg_overstock_units": 21775.89717425432,
+        "holding_cost": 11320.807416829746,
+        "lost_margin": 28.95857142857143,
+        "total_cost": 11349.765988258318
+      },
+      {
+        "policy": "naive_cover",
+        "param": 20.5,
+        "fill_rate": 0.9999328347164829,
+        "stockout_day_rate": 0.0006868131868131869,
+        "cycle_service_level": 0.9959935897435898,
+        "lost_units": 16.857142857142854,
+        "avg_on_hand_units": 32029.999705651495,
+        "overstock_share": 0.701151819206286,
+        "avg_overstock_units": 22457.892562794354,
+        "holding_cost": 11567.64268456458,
+        "lost_margin": 25.230892857142862,
+        "total_cost": 11592.873577421724
+      },
+      {
+        "policy": "naive_cover",
+        "param": 21.0,
+        "fill_rate": 0.9999427956695468,
+        "stockout_day_rate": 0.0006868131868131869,
+        "cycle_service_level": 0.9959935897435898,
+        "lost_units": 14.357142857142852,
+        "avg_on_hand_units": 32712.820251177396,
+        "overstock_share": 0.7073713928785093,
+        "avg_overstock_units": 23140.11322605965,
+        "holding_cost": 11814.526787915853,
+        "lost_margin": 21.50321428571429,
+        "total_cost": 11836.030002201567
+      },
+      {
+        "policy": "naive_cover",
+        "param": 21.5,
+        "fill_rate": 0.9999527566226107,
+        "stockout_day_rate": 0.0006486568986568986,
+        "cycle_service_level": 0.9962606837606838,
+        "lost_units": 11.857142857142858,
+        "avg_on_hand_units": 33395.832417582424,
+        "overstock_share": 0.7133409844508066,
+        "avg_overstock_units": 23822.6159733124,
+        "holding_cost": 12061.482372431507,
+        "lost_margin": 17.775535714285716,
+        "total_cost": 12079.257908145792
+      },
+      {
+        "policy": "naive_cover",
+        "param": 22.0,
+        "fill_rate": 0.9999621483783568,
+        "stockout_day_rate": 0.0005723443223443224,
+        "cycle_service_level": 0.9965277777777778,
+        "lost_units": 9.499999999999998,
+        "avg_on_hand_units": 34079.28571428571,
+        "overstock_share": 0.7190776034554199,
+        "avg_overstock_units": 24505.6510989011,
+        "holding_cost": 12308.613638943249,
+        "lost_margin": 14.690714285714286,
+        "total_cost": 12323.304353228963
+      },
+      {
+        "policy": "naive_cover",
+        "param": 22.5,
+        "fill_rate": 0.9999706863381259,
+        "stockout_day_rate": 0.0005341880341880342,
+        "cycle_service_level": 0.9967948717948718,
+        "lost_units": 7.357142857142861,
+        "avg_on_hand_units": 34763.01628728415,
+        "overstock_share": 0.7245918824517189,
+        "avg_overstock_units": 25188.999411302975,
+        "holding_cost": 12555.840442636985,
+        "lost_margin": 12.255892857142864,
+        "total_cost": 12568.096335494129
+      },
+      {
+        "policy": "naive_cover",
+        "param": 23.0,
+        "fill_rate": 0.9999743861206926,
+        "stockout_day_rate": 0.000496031746031746,
+        "cycle_service_level": 0.9970619658119658,
+        "lost_units": 6.428571428571429,
+        "avg_on_hand_units": 35446.99509419153,
+        "overstock_share": 0.729895611544659,
+        "avg_overstock_units": 25872.606161695447,
+        "holding_cost": 12803.175240704502,
+        "lost_margin": 10.991785714285715,
+        "total_cost": 12814.167026418789
+      },
+      {
+        "policy": "naive_cover",
+        "param": 23.5,
+        "fill_rate": 0.9999779436039298,
+        "stockout_day_rate": 0.000496031746031746,
+        "cycle_service_level": 0.9970619658119658,
+        "lost_units": 5.535714285714287,
+        "avg_on_hand_units": 36131.07191915227,
+        "overstock_share": 0.7350002105239518,
+        "avg_overstock_units": 26556.34546703297,
+        "holding_cost": 13050.545641267123,
+        "lost_margin": 9.75303571428572,
+        "total_cost": 13060.298676981409
+      },
+      {
+        "policy": "naive_cover",
+        "param": 24.0,
+        "fill_rate": 0.9999812164885079,
+        "stockout_day_rate": 0.0004578754578754579,
+        "cycle_service_level": 0.9973290598290598,
+        "lost_units": 4.714285714285715,
+        "avg_on_hand_units": 36815.3614599686,
+        "overstock_share": 0.7399178796911368,
+        "avg_overstock_units": 27240.344191522767,
+        "holding_cost": 13298.008787181996,
+        "lost_margin": 8.625000000000004,
+        "total_cost": 13306.633787181996
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 0.0,
+        "fill_rate": 0.9020772856118301,
+        "stockout_day_rate": 0.09993131868131869,
+        "cycle_service_level": 0.6233974358974359,
+        "lost_units": 24576.642857142855,
+        "avg_on_hand_units": 5276.867739403455,
+        "overstock_share": 0.06841417611700723,
+        "avg_overstock_units": 361.0125588697017,
+        "holding_cost": 1910.0014099804305,
+        "lost_margin": 31846.162142857138,
+        "total_cost": 33756.16355283757
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 0.25,
+        "fill_rate": 0.9141886164408953,
+        "stockout_day_rate": 0.08455433455433456,
+        "cycle_service_level": 0.6768162393162394,
+        "lost_units": 21536.941045664054,
+        "avg_on_hand_units": 5680.682100309544,
+        "overstock_share": 0.08120315582739755,
+        "avg_overstock_units": 461.2893137973439,
+        "holding_cost": 2058.250222986494,
+        "lost_margin": 27862.049405604877,
+        "total_cost": 29920.299628591372
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 0.5,
+        "fill_rate": 0.9247761637818919,
+        "stockout_day_rate": 0.07219169719169719,
+        "cycle_service_level": 0.7240918803418803,
+        "lost_units": 18879.6784140208,
+        "avg_on_hand_units": 6101.296502047734,
+        "overstock_share": 0.0955251576049567,
+        "avg_overstock_units": 582.8273099526809,
+        "holding_cost": 2213.0167604120415,
+        "lost_margin": 24403.532698210292,
+        "total_cost": 26616.549458622336
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 0.75,
+        "fill_rate": 0.9340935374354338,
+        "stockout_day_rate": 0.061126373626373624,
+        "cycle_service_level": 0.7646901709401709,
+        "lost_units": 16541.203974454867,
+        "avg_on_hand_units": 6535.354927064762,
+        "overstock_share": 0.11097858429917339,
+        "avg_overstock_units": 725.2844376982749,
+        "holding_cost": 2373.0374101980806,
+        "lost_margin": 21353.29773638795,
+        "total_cost": 23726.335146586032
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 1.0,
+        "fill_rate": 0.9423219103174646,
+        "stockout_day_rate": 0.05235042735042735,
+        "cycle_service_level": 0.7951388888888888,
+        "lost_units": 14476.046948522735,
+        "avg_on_hand_units": 6981.891724700373,
+        "overstock_share": 0.1274881379406285,
+        "avg_overstock_units": 890.1083752851338,
+        "holding_cost": 2537.7898544062264,
+        "lost_margin": 18655.009762815156,
+        "total_cost": 21192.799617221383
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 1.25,
+        "fill_rate": 0.9496336359391532,
+        "stockout_day_rate": 0.043498168498168496,
+        "cycle_service_level": 0.8271901709401709,
+        "lost_units": 12640.950051991327,
+        "avg_on_hand_units": 7437.606467744916,
+        "overstock_share": 0.14462638671129582,
+        "avg_overstock_units": 1075.6741492105111,
+        "holding_cost": 2706.0229751330653,
+        "lost_margin": 16248.81483449405,
+        "total_cost": 18954.837809627115
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 1.5,
+        "fill_rate": 0.9560872653792698,
+        "stockout_day_rate": 0.03666819291819292,
+        "cycle_service_level": 0.8536324786324786,
+        "lost_units": 11021.218135110865,
+        "avg_on_hand_units": 7902.558662274752,
+        "overstock_share": 0.16238127545393086,
+        "avg_overstock_units": 1283.227554929684,
+        "holding_cost": 2877.7856087045066,
+        "lost_margin": 14127.551582928332,
+        "total_cost": 17005.33719163284
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 1.75,
+        "fill_rate": 0.9616317860441097,
+        "stockout_day_rate": 0.031097374847374848,
+        "cycle_service_level": 0.8774038461538461,
+        "lost_units": 9629.654338649341,
+        "avg_on_hand_units": 8377.142479702537,
+        "overstock_share": 0.1806197223052643,
+        "avg_overstock_units": 1513.077148395506,
+        "holding_cost": 3053.1330857462463,
+        "lost_margin": 12308.388967493433,
+        "total_cost": 15361.522053239678
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 2.0,
+        "fill_rate": 0.9664640410384188,
+        "stockout_day_rate": 0.026823870573870572,
+        "cycle_service_level": 0.8939636752136753,
+        "lost_units": 8416.854980177663,
+        "avg_on_hand_units": 8860.152909180508,
+        "overstock_share": 0.19932703642343946,
+        "avg_overstock_units": 1766.0680216454662,
+        "holding_cost": 3231.7053015914616,
+        "lost_margin": 10723.981289579537,
+        "total_cost": 13955.686591170997
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 2.25,
+        "fill_rate": 0.9708353121067308,
+        "stockout_day_rate": 0.022626678876678876,
+        "cycle_service_level": 0.9086538461538461,
+        "lost_units": 7319.753367452724,
+        "avg_on_hand_units": 9349.01794632386,
+        "overstock_share": 0.2182013520967456,
+        "avg_overstock_units": 2039.9683566646065,
+        "holding_cost": 3412.6701283233724,
+        "lost_margin": 9296.265955878162,
+        "total_cost": 12708.936084201534
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 2.5,
+        "fill_rate": 0.974732899321107,
+        "stockout_day_rate": 0.019383394383394384,
+        "cycle_service_level": 0.9196047008547008,
+        "lost_units": 6341.536928388566,
+        "avg_on_hand_units": 9843.90136719432,
+        "overstock_share": 0.23712172221106242,
+        "avg_overstock_units": 2334.2028454649494,
+        "holding_cost": 3595.7774890649334,
+        "lost_margin": 8022.754766854144,
+        "total_cost": 11618.532255919077
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 2.75,
+        "fill_rate": 0.9781425753447864,
+        "stockout_day_rate": 0.016254578754578756,
+        "cycle_service_level": 0.9313568376068376,
+        "lost_units": 5485.776439965517,
+        "avg_on_hand_units": 10345.065814247806,
+        "overstock_share": 0.2560845693679702,
+        "avg_overstock_units": 2649.2117241249593,
+        "holding_cost": 3781.12789802285,
+        "lost_margin": 6918.956670265575,
+        "total_cost": 10700.084568288425
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 3.0,
+        "fill_rate": 0.9811405298682888,
+        "stockout_day_rate": 0.013431013431013432,
+        "cycle_service_level": 0.9436431623931624,
+        "lost_units": 4733.349813656883,
+        "avg_on_hand_units": 10851.483582968518,
+        "overstock_share": 0.2748998927327785,
+        "avg_overstock_units": 2983.0716729495525,
+        "holding_cost": 3968.4657517128817,
+        "lost_margin": 5953.712079303044,
+        "total_cost": 9922.177831015926
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 3.25,
+        "fill_rate": 0.9836656067831555,
+        "stockout_day_rate": 0.011408730158730158,
+        "cycle_service_level": 0.9519230769230769,
+        "lost_units": 4099.606009563614,
+        "avg_on_hand_units": 11363.271437559644,
+        "overstock_share": 0.2934203601917358,
+        "avg_overstock_units": 3334.2151981652146,
+        "holding_cost": 4157.734259631199,
+        "lost_margin": 5139.953287262163,
+        "total_cost": 9297.687546893361
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 3.5,
+        "fill_rate": 0.9858525971948514,
+        "stockout_day_rate": 0.009806166056166056,
+        "cycle_service_level": 0.9594017094017094,
+        "lost_units": 3550.715156036202,
+        "avg_on_hand_units": 11879.19792924363,
+        "overstock_share": 0.3116731797176245,
+        "avg_overstock_units": 3702.427391102383,
+        "holding_cost": 4348.531704879554,
+        "lost_margin": 4430.050212786411,
+        "total_cost": 8778.581917665964
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 3.75,
+        "fill_rate": 0.9877419340620721,
+        "stockout_day_rate": 0.008203601953601954,
+        "cycle_service_level": 0.9650106837606838,
+        "lost_units": 3076.5293891011424,
+        "avg_on_hand_units": 12399.000198392252,
+        "overstock_share": 0.3295822905929121,
+        "avg_overstock_units": 4086.4908864480885,
+        "holding_cost": 4540.634440226546,
+        "lost_margin": 3810.252815455422,
+        "total_cost": 8350.887255681968
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 4.0,
+        "fill_rate": 0.9893714016294052,
+        "stockout_day_rate": 0.006868131868131868,
+        "cycle_service_level": 0.9708867521367521,
+        "lost_units": 2667.5656190519026,
+        "avg_on_hand_units": 12922.192386284087,
+        "overstock_share": 0.34708781860242216,
+        "avg_overstock_units": 4485.13556691617,
+        "holding_cost": 4733.8620858565155,
+        "lost_margin": 3275.8417257164037,
+        "total_cost": 8009.703811572919
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 4.25,
+        "fill_rate": 0.9907758883477691,
+        "stockout_day_rate": 0.005723443223443223,
+        "cycle_service_level": 0.9751602564102564,
+        "lost_units": 2315.067542476945,
+        "avg_on_hand_units": 13448.494509284745,
+        "overstock_share": 0.36410485535272896,
+        "avg_overstock_units": 4896.662148015093,
+        "holding_cost": 4928.04815064524,
+        "lost_margin": 2813.576866615932,
+        "total_cost": 7741.625017261172
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 4.5,
+        "fill_rate": 0.9919271888898168,
+        "stockout_day_rate": 0.005112942612942613,
+        "cycle_service_level": 0.9786324786324786,
+        "lost_units": 2026.1141324337875,
+        "avg_on_hand_units": 13977.908725914462,
+        "overstock_share": 0.38067899906192854,
+        "avg_overstock_units": 5321.096302760114,
+        "holding_cost": 5123.235530811086,
+        "lost_margin": 2429.2396729767,
+        "total_cost": 7552.475203787786
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 4.75,
+        "fill_rate": 0.9929377037230716,
+        "stockout_day_rate": 0.004387973137973138,
+        "cycle_service_level": 0.9813034188034188,
+        "lost_units": 1772.4951195834924,
+        "avg_on_hand_units": 14509.972696549426,
+        "overstock_share": 0.396825339257873,
+        "avg_overstock_units": 5757.924837930702,
+        "holding_cost": 5319.509524566185,
+        "lost_margin": 2094.108250122017,
+        "total_cost": 7413.617774688202
+      },
+      {
+        "policy": "moving_average_z",
+        "param": 5.0,
+        "fill_rate": 0.9938550876762304,
+        "stockout_day_rate": 0.0038156288156288155,
+        "cycle_service_level": 0.9834401709401709,
+        "lost_units": 1542.2500950197011,
+        "avg_on_hand_units": 15043.828596728179,
+        "overstock_share": 0.4124975528986416,
+        "avg_overstock_units": 6205.542482376981,
+        "holding_cost": 5516.520191455583,
+        "lost_margin": 1796.2647616674974,
+        "total_cost": 7312.78495312308
+      },
+      {
+        "policy": "forecast_conformal",
+        "param": 0.5,
+        "fill_rate": 0.932294515081686,
+        "stockout_day_rate": 0.09157509157509157,
+        "cycle_service_level": 0.5985576923076923,
+        "lost_units": 16992.72260479846,
+        "avg_on_hand_units": 4732.831222503761,
+        "overstock_share": 0.03339118981293098,
+        "avg_overstock_units": 158.03486570318927,
+        "holding_cost": 1722.014581239382,
+        "lost_margin": 21861.722919956104,
+        "total_cost": 23583.737501195486
+      },
+      {
+        "policy": "forecast_conformal",
+        "param": 0.6,
+        "fill_rate": 0.9473168371552211,
+        "stockout_day_rate": 0.07203907203907203,
+        "cycle_service_level": 0.6674679487179487,
+        "lost_units": 13222.42021078264,
+        "avg_on_hand_units": 5102.265348088726,
+        "overstock_share": 0.039424736195939086,
+        "avg_overstock_units": 201.15546535007928,
+        "holding_cost": 1857.2887834647781,
+        "lost_margin": 16970.07059887909,
+        "total_cost": 18827.359382343868
+      },
+      {
+        "policy": "forecast_conformal",
+        "param": 0.7,
+        "fill_rate": 0.961070450652209,
+        "stockout_day_rate": 0.05166361416361416,
+        "cycle_service_level": 0.750801282051282,
+        "lost_units": 9770.538295308608,
+        "avg_on_hand_units": 5550.586963330805,
+        "overstock_share": 0.048813321319634194,
+        "avg_overstock_units": 270.94258495363925,
+        "holding_cost": 2021.926818151713,
+        "lost_margin": 12519.212685386792,
+        "total_cost": 14541.139503538505
+      },
+      {
+        "policy": "forecast_conformal",
+        "param": 0.8,
+        "fill_rate": 0.9751671904968437,
+        "stockout_day_rate": 0.03292887667887668,
+        "cycle_service_level": 0.8349358974358975,
+        "lost_units": 6232.5385291021485,
+        "avg_on_hand_units": 6205.578026702795,
+        "overstock_share": 0.06571876984164886,
+        "avg_overstock_units": 407.82295407127464,
+        "holding_cost": 2263.1884699269567,
+        "lost_margin": 7980.6031230805065,
+        "total_cost": 10243.791593007463
+      },
+      {
+        "policy": "forecast_conformal",
+        "param": 0.85,
+        "fill_rate": 0.9813581897042603,
+        "stockout_day_rate": 0.02442002442002442,
+        "cycle_service_level": 0.8776709401709402,
+        "lost_units": 4678.72154802477,
+        "avg_on_hand_units": 6658.168812525362,
+        "overstock_share": 0.07886237467723735,
+        "avg_overstock_units": 525.0790035576715,
+        "holding_cost": 2429.3300638429128,
+        "lost_margin": 5962.799127960145,
+        "total_cost": 8392.129191803058
+      },
+      {
+        "policy": "forecast_conformal",
+        "param": 0.9,
+        "fill_rate": 0.9870903383708499,
+        "stockout_day_rate": 0.017055860805860804,
+        "cycle_service_level": 0.9123931623931624,
+        "lost_units": 3240.066875684092,
+        "avg_on_hand_units": 7232.161120027383,
+        "overstock_share": 0.09754498768695956,
+        "avg_overstock_units": 705.4610674031787,
+        "holding_cost": 2640.0362518216693,
+        "lost_margin": 4129.238182344177,
+        "total_cost": 6769.274434165847
+      },
+      {
+        "policy": "forecast_conformal",
+        "param": 0.93,
+        "fill_rate": 0.9921032719993657,
+        "stockout_day_rate": 0.011904761904761904,
+        "cycle_service_level": 0.9391025641025641,
+        "lost_units": 1981.9207935992015,
+        "avg_on_hand_units": 7977.943363619334,
+        "overstock_share": 0.12288037118433344,
+        "avg_overstock_units": 980.3326418091335,
+        "holding_cost": 2909.9283716666732,
+        "lost_margin": 2536.1646578255804,
+        "total_cost": 5446.093029492254
+      },
+      {
+        "policy": "forecast_conformal",
+        "param": 0.95,
+        "fill_rate": 0.99465468415837,
+        "stockout_day_rate": 0.007745726495726496,
+        "cycle_service_level": 0.9602029914529915,
+        "lost_units": 1341.567369932288,
+        "avg_on_hand_units": 8634.501898858529,
+        "overstock_share": 0.14780975769492638,
+        "avg_overstock_units": 1276.2636334866606,
+        "holding_cost": 3148.0897243517356,
+        "lost_margin": 1721.8595582917465,
+        "total_cost": 4869.949282643482
+      },
+      {
+        "policy": "forecast_conformal",
+        "param": 0.97,
+        "fill_rate": 0.9965448307744633,
+        "stockout_day_rate": 0.004807692307692308,
+        "cycle_service_level": 0.9754273504273504,
+        "lost_units": 867.1783722252151,
+        "avg_on_hand_units": 9437.543345993465,
+        "overstock_share": 0.1814507776604144,
+        "avg_overstock_units": 1712.4495793343833,
+        "holding_cost": 3445.5687570109835,
+        "lost_margin": 1102.7256852696814,
+        "total_cost": 4548.294442280665
+      },
+      {
+        "policy": "forecast_conformal",
+        "param": 0.98,
+        "fill_rate": 0.99762712313467,
+        "stockout_day_rate": 0.0028998778998779,
+        "cycle_service_level": 0.9839743589743589,
+        "lost_units": 595.5446356605332,
+        "avg_on_hand_units": 10320.929249251814,
+        "overstock_share": 0.21814073270476933,
+        "avg_overstock_units": 2251.4150686258754,
+        "holding_cost": 3769.5131524008234,
+        "lost_margin": 752.7245211061868,
+        "total_cost": 4522.23767350701
+      },
+      {
+        "policy": "forecast_conformal",
+        "param": 0.99,
+        "fill_rate": 0.9990311759498437,
+        "stockout_day_rate": 0.0013736263736263737,
+        "cycle_service_level": 0.9919871794871795,
+        "lost_units": 243.15546010823624,
+        "avg_on_hand_units": 12356.06787225056,
+        "overstock_share": 0.2987985077803977,
+        "avg_overstock_units": 3691.974642261781,
+        "holding_cost": 4525.334002896534,
+        "lost_margin": 299.4064603357116,
+        "total_cost": 4824.740463232246
+      }
+    ]
+  },
+  "drift": {
+    "k": 0.5,
+    "h": 8.0,
+    "n_streams": 24,
+    "monitored_days": 182,
+    "reference_days": 56,
+    "drifted_series": "store=S03|cat=Beverages",
+    "detected": true,
+    "detection_lag_days": 8,
+    "alarms_before_drift_on_drifted_series": 0,
+    "false_alarm_streams": 10,
+    "false_alarms_total": 20,
+    "healthy_streams": 23,
+    "streams": [
+      {
+        "series": "store=S01|cat=Beverages",
+        "store_id": 0,
+        "category_id": 0,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S01|cat=Dairy",
+        "store_id": 0,
+        "category_id": 1,
+        "n_alarms": 3,
+        "first_alarm_day": 960
+      },
+      {
+        "series": "store=S01|cat=Produce",
+        "store_id": 0,
+        "category_id": 2,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S01|cat=Snacks",
+        "store_id": 0,
+        "category_id": 3,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S02|cat=Beverages",
+        "store_id": 1,
+        "category_id": 0,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S02|cat=Dairy",
+        "store_id": 1,
+        "category_id": 1,
+        "n_alarms": 1,
+        "first_alarm_day": 1027
+      },
+      {
+        "series": "store=S02|cat=Produce",
+        "store_id": 1,
+        "category_id": 2,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S02|cat=Snacks",
+        "store_id": 1,
+        "category_id": 3,
+        "n_alarms": 1,
+        "first_alarm_day": 1085
+      },
+      {
+        "series": "store=S03|cat=Beverages",
+        "store_id": 2,
+        "category_id": 0,
+        "n_alarms": 1,
+        "first_alarm_day": 978
+      },
+      {
+        "series": "store=S03|cat=Dairy",
+        "store_id": 2,
+        "category_id": 1,
+        "n_alarms": 1,
+        "first_alarm_day": 915
+      },
+      {
+        "series": "store=S03|cat=Produce",
+        "store_id": 2,
+        "category_id": 2,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S03|cat=Snacks",
+        "store_id": 2,
+        "category_id": 3,
+        "n_alarms": 8,
+        "first_alarm_day": 915
+      },
+      {
+        "series": "store=S04|cat=Beverages",
+        "store_id": 3,
+        "category_id": 0,
+        "n_alarms": 1,
+        "first_alarm_day": 915
+      },
+      {
+        "series": "store=S04|cat=Dairy",
+        "store_id": 3,
+        "category_id": 1,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S04|cat=Produce",
+        "store_id": 3,
+        "category_id": 2,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S04|cat=Snacks",
+        "store_id": 3,
+        "category_id": 3,
+        "n_alarms": 2,
+        "first_alarm_day": 913
+      },
+      {
+        "series": "store=S05|cat=Beverages",
+        "store_id": 4,
+        "category_id": 0,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S05|cat=Dairy",
+        "store_id": 4,
+        "category_id": 1,
+        "n_alarms": 1,
+        "first_alarm_day": 937
+      },
+      {
+        "series": "store=S05|cat=Produce",
+        "store_id": 4,
+        "category_id": 2,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S05|cat=Snacks",
+        "store_id": 4,
+        "category_id": 3,
+        "n_alarms": 1,
+        "first_alarm_day": 917
+      },
+      {
+        "series": "store=S06|cat=Beverages",
+        "store_id": 5,
+        "category_id": 0,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S06|cat=Dairy",
+        "store_id": 5,
+        "category_id": 1,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      },
+      {
+        "series": "store=S06|cat=Produce",
+        "store_id": 5,
+        "category_id": 2,
+        "n_alarms": 1,
+        "first_alarm_day": 926
+      },
+      {
+        "series": "store=S06|cat=Snacks",
+        "store_id": 5,
+        "category_id": 3,
+        "n_alarms": 0,
+        "first_alarm_day": -1
+      }
+    ]
+  }
+}
