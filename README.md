@@ -2,6 +2,8 @@
 
 **[Live demo: https://demand-forecast-ops.vercel.app](https://demand-forecast-ops.vercel.app)** (results from this repo's committed synthetic-data run)
 
+[![Live demo page: top of the page, desktop](docs/demo-screenshot.png)](https://demand-forecast-ops.vercel.app)
+
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
@@ -12,6 +14,10 @@ Retail and wholesale teams still plan a lot of replenishment off a trailing aver
 Everything below was generated and measured in this repository on **synthetic data**. No real sales records are used.
 
 ![Total units per day with a 90% conformal interval](docs/forecast_total.png)
+
+## In plain language
+
+Stores lose sales when a shelf is empty and tie up cash when it is overfull. Ordering by a fixed number of days of stock ignores promotions and holidays. This project predicts demand for each product in each store, with a range for how wrong the prediction could be, and turns that into an order quantity. On synthetic retail data its forecast error was 0.348 against 0.549 for a repeat-last-week baseline, it kept 99.47% of demand in stock, and it held 39% less inventory than the simple stock-days rule at the same service level. It also raised an alarm within 8 days when demand in one store jumped by 35%.
 
 ## Who pays for this
 
@@ -25,7 +31,7 @@ In all three, the costly mistakes are the same: a stockout that loses a sale (an
 
 ## Production context
 
-This project grew out of Drake Talley's data science work at SentriLock (2022–2025) on access-event time series: daily and weekly patterns in when lockboxes were opened, a large panel of related series, and the same requirement that a forecast use only what was known at the origin. The methods here are the retail version of that problem — a hierarchy of store and product series, an honest rolling-origin backtest, and a decision at the end of the forecast.
+This project grew out of Drake Talley's data science work at SentriLock (2022–2025) on access-event time series: daily and weekly patterns in when lockboxes were opened, a large panel of related series, and the same requirement that a forecast use only what was known at the origin. The methods here are the retail version of that problem, a hierarchy of store and product series, an honest rolling-origin backtest, and a decision at the end of the forecast.
 
 Those production systems are not in this repository. Every number in [Results](#results-synthetic-data) comes from running this code on the synthetic generator.
 
@@ -217,7 +223,7 @@ The test suite has 44 tests covering the generator, the no-leakage contract, rec
 
 ## Limitations
 
-- The data is synthetic. The generator has the features that make retail forecasting hard — intermittency, promotions, holidays, a hierarchy, a regime shift — but it is not a substitute for a retailer's own history.
+- The data is synthetic. The generator has the features that make retail forecasting hard, intermittency, promotions, holidays, a hierarchy, a regime shift, but it is not a substitute for a retailer's own history.
 - Demand in the inventory simulation is uncensored. Real sales stop when the shelf is empty, so observed POS understates true demand during stockouts.
 - LightGBM plus MinT was not the method selected on the calibration window. Reconciliation is still the right way to produce a coherent plan; on this panel it was not a large accuracy win at the SKU level.
 - The drift monitor's false-alarm rate on this panel is too high for an unsupervised alert. A production version would need a higher threshold, a second confirmation step, or an explicit allowance for promotions.
