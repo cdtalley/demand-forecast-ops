@@ -94,6 +94,7 @@ limits = (
 )
 
 body = ""
+body += section("plain", "In plain language", "<p>Stores lose sales when a shelf is empty and tie up cash when it is overfull. Ordering by a fixed number of days of stock ignores promotions and holidays. This project predicts demand for each product in each store, with a range for how wrong the prediction could be, and turns that into an order quantity. On synthetic retail data its forecast error was 0.348 against 0.549 for a repeat-last-week baseline, it kept 99.47% of demand in stock, and it held 39% less inventory than the simple stock-days rule at the same service level. It also raised an alarm within 8 days when demand in one store jumped by 35%.</p>")
 body += section(
     "what",
     "What it does",
