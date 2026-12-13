@@ -31,9 +31,7 @@ In all three, the costly mistakes are the same: a stockout that loses a sale (an
 
 ## Production context
 
-This project grew out of Drake Talley's data science work at SentriLock (2022–2025) on access-event time series: daily and weekly patterns in when lockboxes were opened, a large panel of related series, and the same requirement that a forecast use only what was known at the origin. The methods here are the retail version of that problem, a hierarchy of store and product series, an honest rolling-origin backtest, and a decision at the end of the forecast.
-
-Those production systems are not in this repository. Every number in [Results](#results-synthetic-data) comes from running this code on the synthetic generator.
+This repository is a synthetic retail forecasting example. It is not a port of an employer forecasting system. Every number in [Results](#results-synthetic-data) comes from running this code on the synthetic generator.
 
 ## Architecture
 
